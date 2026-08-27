@@ -2,9 +2,9 @@
 
 **Documento:** `specification.md`
 
-**Versão:** 0.2.0
+**Versão:** 0.3.0
 
-**Status:** Pronto para planejamento, com clarificações não bloqueadoras registradas
+**Status:** Clarificação concluída; pronto para planejamento
 
 **Data:** 2026-08-27
 
@@ -206,6 +206,7 @@ As histórias abaixo expressam resultados observáveis do ponto de vista do usu�
 - **FR-020:** O produto DEVE suportar verificações de simetria antes de uma análise comparativa ser considerada concluída.
 - **FR-021:** A revisão humana DEVE ser proporcional ao risco: extrações factuais exigem ao menos uma revisão humana; classificações e comparações materiais exigem segunda revisão independente; avaliações jurídicas, fiscais, científicas ou equivalentes de alta sensibilidade exigem revisão especializada; correções materiais exigem revisão por pessoa diferente da autora da mudança.
 - **FR-022:** O produto DEVE distinguir `recorte de pesquisa`, definido por decisão editorial documentada sem alegar candidatura confirmada, de `recorte eleitoral oficial`, composto segundo registros oficiais datados. Os cinco nomes iniciais pertencem ao primeiro até que fontes verificáveis sustentem eventual inclusão no segundo.
+- **FR-023:** Uma interpretação alternativa fundamentada DEVE ser apresentada publicamente quando, após revisão, possuir evidência verificável e puder alterar materialmente atribuição, significado, classificação, equivalência, contradição ou avaliação. Discordâncias editoriais sem efeito material PODEM permanecer apenas no histórico auditável.
 
 ---
 
@@ -280,6 +281,8 @@ Esta seção define informação conceitual necessária, não um schema físico.
 - **DATA-031:** Dimensões técnicas futuras — como especificidade, mensurabilidade, clareza fiscal, viabilidade jurídica, viabilidade operacional, detalhamento, cronograma, coerência, dependência e suporte por evidências — DEVEM permanecer separadas, com rubrica e base de evidência próprias.
 - **DATA-032:** Nenhuma dimensão técnica DEVE ser agregada a uma nota geral sem nova decisão metodológica explícita que atenda integralmente à Constitution.
 - **DATA-033:** No primeiro produto, detalhamento DEVE ser comunicado prioritariamente pela presença, ausência ou estado de elementos estruturados — como mecanismo, financiamento, cronograma, indicador e dependências — sem convertê-los em nota. Métricas graduadas permanecem adiadas até validação específica de suas rubricas.
+- **DATA-034:** Os temas constitucionais formam o núcleo estável da taxonomia. Subtemas DEVEM integrar dicionário metodológico com definição, critérios de inclusão e exclusão e exemplos limítrofes; extensões só PODEM ser adotadas após teste simétrico contra todo o recorte aplicável, com versionamento e reavaliação retroativa.
+- **DATA-035:** Cada fonte DEVE preservar seu idioma original. Tradução DEVE ser tratada como artefato derivado, identificar se foi humana ou assistida, manter vínculo com o original e expor incerteza material. O primeiro produto editorial será em português, sem impedir suporte conceitual a outros idiomas.
 
 ---
 
@@ -301,6 +304,9 @@ Esta seção define informação conceitual necessária, não um schema físico.
 - **SRC-014:** Evidências externas credíveis e conflitantes DEVERIAM ser representadas quando não houver fundamento robusto para escolher apenas uma.
 - **SRC-015:** Um tema ou elemento só PODE ser declarado pesquisado após protocolo de cobertura que registre: disponibilidade e integridade dos documentos; leitura ou extração completa dentro do escopo; classificação temática; verificação dirigida do elemento; anexos, partes ilegíveis e fontes complementares incluídas; e revisão humana da conclusão de ausência.
 - **SRC-016:** Quando o plano oficial não estiver disponível, localizado ou com oficialidade resolvida, o produto DEVE registrar esse estado, a busca e a data de corte. Fontes inferiores PODEM sustentar análise provisória separada e claramente rotulada, mas NÃO DEVEM ocupar o lugar do plano oficial; o aparecimento posterior deste exige reavaliação.
+- **SRC-017:** Fontes ativas DEVEM passar por verificação híbrida: na coleta; ao menos semanalmente durante pesquisa ativa; antes do congelamento de uma rodada analítica; até 24 horas antes de publicação material; e extraordinariamente diante de notícia verificável de registro, substituição ou atualização. A última data de verificação DEVE permanecer visível.
+- **SRC-018:** Declarações posteriores ao plano DEVEM permanecer em camada documental própria e poder relacionar-se ao plano como `confirma`, `detalha`, `amplia`, `altera`, `contradiz`, `revoga declaradamente` ou `relação indeterminada`. Elas NÃO DEVEM reescrever retroativamente o plano oficial e só DEVEM aparecer na síntese quando forem materiais à compreensão da posição corrente.
+- **SRC-019:** Cada fonte DEVE registrar origem, titular ou responsável aparente, licença e restrições conhecidas. Metadados, integridade e versão DEVEM ser preservados; cópia ou redistribuição integral só PODE ocorrer quando juridicamente permitida. Na dúvida, o produto DEVE preferir trechos estritamente necessários ou paráfrases rastreáveis e exigir revisão jurídica especializada antes de publicação ou redistribuição de maior alcance.
 
 ---
 
@@ -372,6 +378,7 @@ Esta seção define informação conceitual necessária, não um schema físico.
 - **NEUT-008:** Conclusão fortemente unilateral DEVERIA registrar busca razoável por contraevidência ou interpretação alternativa.
 - **NEUT-009:** O produto NÃO DEVE produzir recomendação eleitoral, ranking implícito ou linguagem que transforme dimensão técnica em mérito político geral.
 - **NEUT-010:** A ordem de apresentação dos candidatos DEVE seguir regra pública, estável e não valorativa no contexto de cada saída.
+- **NEUT-011:** Listas técnicas, índices e conjuntos de dados DEVEM usar ordem alfabética estável; comparações solicitadas DEVEM respeitar a ordem escolhida pela pessoa usuária; visões editoriais repetidas DEVEM usar rotação determinística e documentada. Nenhuma ordem PODE derivar de pontuação, pesquisa eleitoral, status jurídico ou julgamento editorial.
 
 ---
 
@@ -558,6 +565,13 @@ Esta seção define comportamento e conteúdo, não layout ou tecnologia.
 - **AC-042:** O recorte de pesquisa não é apresentado como lista de candidaturas oficiais, e o recorte eleitoral oficial sempre possui fonte e data.
 - **AC-043:** O primeiro produto apresenta elementos de detalhamento separadamente, sem confiança geral, nota de completude ou métrica graduada não validada.
 - **AC-044:** Uma avaliação material com evidência externa registra pergunta, protocolo, evidências conflitantes e encerramento; uso material de IA registra o pacote mínimo de auditoria.
+- **AC-045:** Todo subtema usado possui entrada no dicionário metodológico e foi testado simetricamente no recorte; uma extensão taxonômica identifica versões e registros pendentes de reavaliação.
+- **AC-046:** Uma fonte tratada como corrente mostra última verificação e satisfaz os eventos de verificação aplicáveis antes de uma publicação material.
+- **AC-047:** Uma declaração posterior pode ser distinguida do plano oficial, tem data e fonte próprias, declara sua relação com o plano e não altera o registro histórico deste.
+- **AC-048:** Para uma fonte publicada ou preservada, é possível identificar licença ou estado de incerteza, fundamento operacional adotado e eventual revisão jurídica exigida.
+- **AC-049:** Uma tradução publicada permite acessar a evidência no idioma original, identificar a natureza da tradução e visualizar incerteza capaz de mudar seu sentido.
+- **AC-050:** Uma interpretação alternativa material e fundamentada aparece na saída relevante; uma discordância não material permanece recuperável no histórico.
+- **AC-051:** A ordem de candidatos de uma saída é reproduzível a partir de regra declarada e não depende de popularidade, pontuação, situação jurídica ou preferência editorial.
 
 ### 21.10 Definition of Done para um recorte comparativo
 
@@ -583,14 +597,14 @@ Esta matriz fornece cobertura mínima para o planejamento futuro. Ela não subst
 | Cenário | Requisitos principais | Critérios de aceitação principais |
 |---|---|---|
 | `UC-001` | `NORM-001–008`, `TRACE-001`, `OUT-002`, `OUT-005` | `AC-001`, `AC-005`, `AC-027` |
-| `UC-002` | `CMP-001–013`, `OUT-003`, `OUT-006–007` | `AC-013–018` |
+| `UC-002` | `CMP-001–013`, `NEUT-011`, `OUT-003`, `OUT-006–007` | `AC-013–018`, `AC-051` |
 | `UC-003` | `FR-005–006`, `FR-022`, `CMP-010`, `NEUT-001`, `NEUT-006` | `AC-017`, `AC-019`, `AC-022`, `AC-042` |
-| `UC-004` | `TRACE-001–010` | `AC-001–004`, `AC-002` |
+| `UC-004` | `SRC-019`, `TRACE-001–011` | `AC-001–004`, `AC-002`, `AC-048` |
 | `UC-005` | `DATA-027–030`, `CMP-017–018` | `AC-019`, `AC-021` |
 | `UC-006` | `SRC-015`, `UNC-001–010`, `CMP-009` | `AC-009–012`, `AC-036` |
-| `UC-007` | `SRC-007–008`, `VER-001–010` | `AC-023–026` |
+| `UC-007` | `SRC-007–008`, `SRC-017`, `VER-001–011` | `AC-023–026`, `AC-046` |
 | `UC-008` | `NORM-011–012`, `UNC-006–009` | `AC-008`, `AC-012`, `AC-038` |
-| `UC-009` | `FR-017–019`, `VER-004`, `VER-010` | `AC-025` |
+| `UC-009` | `FR-017–019`, `FR-023`, `VER-004`, `VER-010` | `AC-025`, `AC-050` |
 | `UC-010` | `FR-001–006`, `FR-022`, `DATA-001–004` | `AC-017`, `AC-026`, `AC-042` |
 | `UC-011` | `FR-013–016`, `FR-021`, `DATA-031–033`, `CMP-014–022` | `AC-019–022`, `AC-040`, `AC-043–044` |
 | `UC-012` | `TRACE-004–008`, `OUT-001–015` | `AC-002`, `AC-027–030` |
@@ -627,11 +641,11 @@ Esta matriz fornece cobertura mínima para o planejamento futuro. Ela não subst
 
 ---
 
-## 23. Clarifications and Remaining Open Questions
+## 23. Clarification Decision Log
 
 ### 23.1 Clarificações validadas em 2026-08-27
 
-As decisões abaixo foram validadas pelas partes interessadas e incorporadas aos requisitos normativos e critérios de aceitação da versão 0.2.0.
+As decisões abaixo foram validadas pelas partes interessadas e incorporadas aos requisitos normativos e critérios de aceitação a partir da versão 0.2.0.
 
 | Questão original | Decisão incorporada | Requisitos principais |
 |---|---|---|
@@ -649,17 +663,21 @@ As decisões abaixo foram validadas pelas partes interessadas e incorporadas aos
 | `OQ-019` | separação entre recorte de pesquisa e recorte eleitoral oficial | `FR-022`, `AC-042` |
 | `OQ-020` | pacote mínimo de auditoria do uso material de IA | `TRACE-011`, `AC-044` |
 
-### 23.2 Questões abertas não bloqueadoras para o `plan.md`
+### 23.2 Clarificações validadas em 2026-08-27 — segundo checkpoint
 
-Estas questões podem ser tratadas durante planejamento ou antes da publicação do primeiro recorte, desde que o `plan.md` não presuma silenciosamente uma resposta nem tome decisão irreversível dependente dela.
+| Questão original | Decisão incorporada | Requisitos principais |
+|---|---|---|
+| `OQ-007` | núcleo taxonômico estável com extensões controladas | `DATA-034`, `AC-045` |
+| `OQ-009` | verificação periódica e orientada a eventos | `SRC-017`, `AC-046` |
+| `OQ-011` | declarações posteriores em camada documental separada | `SRC-018`, `AC-047` |
+| `OQ-015` | preservação conservadora conforme licença e revisão jurídica | `SRC-019`, `AC-048` |
+| `OQ-016` | fonte no idioma original e primeiro produto em português | `DATA-035`, `AC-049` |
+| `OQ-017` | publicação de discordâncias conforme materialidade | `FR-023`, `AC-050` |
+| `OQ-018` | ordem neutra e reproduzível conforme finalidade | `NEUT-011`, `AC-051` |
 
-- **OQ-007 — Taxonomia detalhada:** quais subtemas iniciais e definições de fronteira serão necessários para a eleição de 2026 sem antecipar categorias moldadas por um candidato?
-- **OQ-009 — Atualização de fontes:** qual frequência ou evento dispara nova verificação de planos e status até a data de corte eleitoral?
-- **OQ-011 — Declarações posteriores:** em quais saídas materiais de campanha ou declarações posteriores devem aparecer junto ao plano, sem confundir o recorte documental principal?
-- **OQ-015 — Licenciamento e preservação:** quais documentos podem ser redistribuídos integralmente, quais apenas referenciados e como preservar auditabilidade sob restrição?
-- **OQ-016 — Política de idioma:** o conjunto estruturado e as saídas técnicas serão apenas em português ou precisarão suportar fontes e traduções multilíngues desde o primeiro recorte?
-- **OQ-017 — Publicação de discordâncias:** quando uma interpretação minoritária fundamentada deve aparecer na saída pública e quando basta constar no histórico de revisão?
-- **OQ-018 — Ordem neutra:** qual regra de ordenação de candidatos será adotada em cada tipo de saída e como evitar que uma ordem estável gere vantagem recorrente de destaque?
+### 23.3 Resultado da clarificação
+
+Todas as questões levantadas nesta versão foram decididas e incorporadas aos requisitos e critérios de aceitação. Não há questão metodológica aberta conhecida que bloqueie o `plan.md`. Nova ambiguidade material identificada durante planejamento DEVE retornar primeiro a esta especificação, conforme o fluxo de Spec-Driven Development.
 
 ---
 
@@ -678,7 +696,7 @@ Pertencem a etapas posteriores e NÃO são decididos aqui:
 - modelos, provedores, prompts ou pipelines específicos de IA;
 - cronograma, orçamento e divisão de tarefas de desenvolvimento;
 - análise substantiva completa dos candidatos;
-- definição final das rubricas deixadas como Open Questions;
+- futuras rubricas quantitativas ainda não introduzidas por nova especificação;
 - implementação de gráficos, relatórios ou aplicação pública.
 
 ---
@@ -703,7 +721,7 @@ Para planejamento futuro, os prefixos significam:
 | `QA` | atributos de qualidade |
 | `AC` | critérios verificáveis de aceitação |
 | `EDGE` | casos-limite obrigatórios |
-| `OQ` | decisões metodológicas em aberto |
+| `OQ` | identificadores históricos das questões de clarificação |
 
 ---
 

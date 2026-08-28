@@ -18,13 +18,13 @@
 
 ## 1. Como usar este documento
 
-Cada tarefa representa uma unidade pequena, testável e adequada a um único pull request ou commit isolado. Implementação e revisão devem seguir a ordem de dependências, não apenas a ordem visual.
+Cada tarefa representa uma unidade pequena, testável e adequada a um pull request próprio, que pode conter um ou mais commits coerentes. Implementação e revisão devem seguir a ordem de dependências, não apenas a ordem visual.
 
 Convenções:
 
 - `[ ]`: não iniciada;
 - `[>]`: em andamento;
-- `[x]`: concluída e verificada;
+- `[x]`: conclusão proposta e verificada quando estiver apenas na branch da tarefa; conclusão canônica quando integrada à branch-base após o gate aplicável;
 - `[!]`: bloqueada, com motivo registrado;
 - **`[P]`**: pode executar em paralelo com outras tarefas `[P]` da mesma fase depois que suas dependências estiverem concluídas;
 - **Dep.**: tarefas que precisam estar concluídas;
@@ -41,7 +41,11 @@ Regras de execução:
 6. Dados reais de candidatos só entram na Fase 7, depois dos controles metodológicos mínimos.
 7. `exports/` nunca é editado manualmente.
 8. Conteúdo assistido por IA permanece em workspace até revisão aprovada.
-9. Uma tarefa só recebe `[x]` quando sua evidência de conclusão existe e os gates aplicáveis passam.
+9. Uma tarefa só pode propor `[x]` na branch quando sua evidência de conclusão existe, os checks passam e os pareceres internos não possuem bloqueios; a conclusão canônica exige ainda o gate de aprovação aplicável e o merge.
+10. Cada tarefa é implementada em branch própria e apresentada em PR, inclusive quando classificada como `R0`.
+11. A branch da tarefa usa `[>]` durante a implementação e pode propor `[x]` no commit final submetido a revisão; esse marcador ainda não significa conclusão enquanto estiver fora da branch-base.
+12. Pareceres e aprovações são vinculados ao SHA exato; qualquer commit posterior invalida os gates anteriores.
+13. O estado `[x]` só se torna canônico, conclui a tarefa e libera dependências depois do merge do PR na branch-base.
 
 ---
 

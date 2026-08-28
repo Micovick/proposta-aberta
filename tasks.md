@@ -74,7 +74,7 @@ Trabalho paralelo é permitido apenas onde marcado. O caminho crítico não elim
 | Status | ID | Trabalho | Dep. | Reqs. | Evidência de conclusão |
 |---|---|---|---|---|---|
 | [x] | `T0001` | Criar `pyproject.toml`, declarar Python 3.14, configurar `uv` e gerar lockfile inicial. | — | `PLAN ADR-001–002` | Ambiente limpo instala dependências bloqueadas e executa Python pela ferramenta do projeto. |
-| [ ] | `T0002` | Criar pacote `src/proposta_aberta` e os limites de módulos definidos no Plan, sem implementar regras de domínio. | `T0001` | `PLAN §5–6` | Imports básicos funcionam e não existem dependências circulares. |
+| [x] | `T0002` | Criar pacote `src/proposta_aberta` e os limites de módulos definidos no Plan, sem implementar regras de domínio. | `T0001` | `PLAN §5–6` | Imports básicos funcionam e não existem dependências circulares. |
 | [ ] | `T0003` `[P]` | Configurar Ruff para lint e formatação de código e testes. | `T0001` | `QA-005`, `PLAN ADR-007` | Comandos de check e format passam em fixture intencionalmente limpa e detectam fixture inválida. |
 | [ ] | `T0004` `[P]` | Configurar mypy em modo estrito para o pacote do projeto, com exceções explícitas por dependência. | `T0001`, `T0002` | `QA-004–005`, `PLAN ADR-007` | Mypy passa no pacote e falha em fixture tipada incorretamente. |
 | [ ] | `T0005` `[P]` | Configurar pytest, marcadores, diretórios de testes e cobertura mínima informativa. | `T0001`, `T0002` | `QA-004`, `AC-001–051` | Teste smoke passa e coleta suites `unit`, `integration`, `invariants` e `golden`. |

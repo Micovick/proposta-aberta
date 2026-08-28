@@ -1,0 +1,1 @@
+"""Proposta Aberta core package."""
